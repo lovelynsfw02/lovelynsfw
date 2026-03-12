@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LovelyNSFW MVP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div id="age-gate" class="modal" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <p class="badge" data-i18n="age_badge">18+ Only</p>
+        <h2 data-i18n="age_title">Adult Content Warning</h2>
+        <p class="muted" data-i18n="age_body">
+          This website contains adult content. By entering you confirm you are 18 years or older.
+        </p>
+        <div class="modal-actions">
+          <button id="age-accept" class="primary" data-i18n="age_accept">I am 18+ and agree</button>
+          <button id="age-leave" class="ghost" data-i18n="age_leave">Leave</button>
+        </div>
+      </div>
+    </div>
+
+    <header class="top">
+      <div class="brand">LovelyNSFW</div>
+      <button id="lang-toggle" class="ghost">AR</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1 data-i18n="hero_title">Generate fictional adult art with clear rules.</h1>
+          <p class="muted" data-i18n="hero_sub">
+            Text to image to video. No real persons. No face swaps. No clothing removal.
+          </p>
+          <div class="hero-actions">
+            <button id="cta-generate" class="primary" data-i18n="cta_generate">Generate</button>
+            <button id="cta-policy" class="ghost" data-i18n="cta_policy">Read policy</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <p class="card-title" data-i18n="free_title">Free starter pack</p>
+          <ul class="card-list">
+            <li data-i18n="free_item_1">1 image generation</li>
+            <li data-i18n="free_item_2">1 video (5 seconds)</li>
+            <li data-i18n="free_item_3">Then pay per credit</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="generator" class="panel">
+        <h2 data-i18n="gen_title">Generator</h2>
+        <p class="muted" data-i18n="gen_sub">Describe a fictional adult character and a scene.</p>
+
+        <label class="label" data-i18n="prompt_label">Prompt</label>
+        <textarea
+          id="prompt"
+          rows="5"
+          placeholder="Describe a fictional adult character in a safe, consensual scenario."
+          data-i18n-placeholder="prompt_placeholder"
+        ></textarea>
+
+        <div class="grid">
+          <div>
+            <label class="label" data-i18n="duration_label">Video duration</label>
+            <select id="duration">
+              <option value="3">3s</option>
+              <option value="5" selected>5s</option>
+              <option value="8">8s</option>
+              <option value="12">12s</option>
+            </select>
+          </div>
+          <div>
+            <label class="label" data-i18n="ratio_label">Aspect ratio</label>
+            <select id="ratio">
+              <option value="1:1" selected>1:1</option>
+              <option value="16:9">16:9</option>
+              <option value="9:16">9:16</option>
+              <option value="4:3">4:3</option>
+              <option value="3:4">3:4</option>
+            </select>
+          </div>
+          <div>
+            <label class="label" data-i18n="seed_label">Seed (optional)</label>
+            <input id="seed" type="number" min="0" max="2147483647" placeholder="e.g. 42" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="generate" class="primary" data-i18n="gen_btn">Generate</button>
+          <button id="upgrade" class="ghost" data-i18n="upgrade_btn">Upgrade</button>
+        </div>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+        <div id="results" class="results">
+          <h3 data-i18n="results_title">Results</h3>
+          <div id="results-body" class="results-body" data-i18n="results_empty">
+            No results yet.
+          </div>
+        </div>
+
+        <div class="policy" id="policy">
+          <h3 data-i18n="policy_title">Content policy (summary)</h3>
+          <ul>
+            <li data-i18n="policy_item_1">Allowed: fictional adult characters only.</li>
+            <li data-i18n="policy_item_2">Not allowed: real persons, face swaps, or deepfakes.</li>
+            <li data-i18n="policy_item_3">Not allowed: clothing removal requests.</li>
+            <li data-i18n="policy_item_4">Not allowed: minors or any under-18 content.</li>
+            <li data-i18n="policy_item_5">Not allowed: non-consensual or exploitative content.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="muted" data-i18n="footer_note">
+        This MVP uses serverless GPU workers. Results depend on policy compliance.
+      </p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
